@@ -70,43 +70,60 @@ def curved_arrow(ax, a, b, color=MUTED, curve=-0.16, width=2):
                                  mutation_scale=18, linewidth=width, color=color, zorder=1))
 
 
+def panel(ax, x, y, w, h, heading, color=BLUE, fill="#f7f9fd"):
+    ax.add_patch(FancyBboxPatch((x, y), w, h, boxstyle="round,pad=0.02,rounding_size=0.11",
+                                facecolor=fill, edgecolor="#b9c8db", linewidth=1.2))
+    ax.add_patch(Rectangle((x, y+h-0.48), w, 0.48, facecolor=color, edgecolor="none"))
+    ax.text(x+0.17, y+h-0.24, heading, color="white", fontsize=11, weight="bold", va="center")
+
+
+def doc_icon(ax, x, y, color=GOLD):
+    for shift in (0, 0.1):
+        ax.add_patch(Rectangle((x+shift, y+shift), 0.32, 0.38, facecolor="white", edgecolor=color, lw=1.3))
+    for j in (0.18, 0.29):
+        ax.plot([x+0.17, x+0.34], [y+j, y+j], color=color, lw=1.1)
+
+
 def backtranslation():
-    fig, ax = setup(height=7.4)
-    ax.text(0.1, 6.7, "01  /  TARGETED BACK-TRANSLATION", color=BLUE, fontsize=12, weight="bold")
-    ax.text(0.1, 6.3, "From double negation to an audited training paraphrase", color=NAVY, fontsize=19, weight="bold")
-    ax.text(0.1, 5.93, "Report Appendix D, Case D3  ·  positive sentiment  ·  DeepL Korean → Japanese → English → Korean", color=MUTED, fontsize=10.6)
+    """Editorial, top-to-bottom translation trace using the report's D3 text."""
+    fig, ax = setup(height=9.2)
+    black = "#101820"
+    rule = "#d4dce8"
+    ax.text(0.24, 6.72, "METHOD 01  /  TARGETED BACK-TRANSLATION", color=BLUE, fontsize=11.5, weight="bold")
+    ax.text(0.24, 6.35, "A four-step translation trace", color=NAVY, fontsize=20, weight="bold")
+    ax.text(0.24, 6.04, "Actual input and outputs from the final report, Appendix D, Case D3", color=MUTED, fontsize=10.6)
 
-    nodes = [(1.65, "KO", BLUE, PALE, "Korean source"),
-             (5.2, "JA", BLUE, PALE, "Japanese"),
-             (8.75, "EN", BLUE, PALE, "English"),
-             (12.3, "KO", TEAL, TEAL_PALE, "Korean return")]
-    for x, glyph, color, fill, name in nodes:
-        round_node(ax, x, 4.78, 0.49, color, fill, glyph)
-        ax.text(x, 4.04, name, ha="center", color=color, fontsize=12, weight="bold")
-    for x1, x2 in ((2.2, 4.64), (5.76, 8.19), (9.31, 11.74)):
-        curved_arrow(ax, (x1, 4.78), (x2, 4.78), BLUE, -0.22, 2.2)
+    rows = [
+        (5.30, "01", "KOREAN SOURCE", "역대 최고의 애니메이션이라는말이 아깝지 않은명작", "KO", BLUE),
+        (4.19, "02", "JAPANESE PIVOT", "「歴代最高のアニメ」という評価にふさわしい名作", "JA", BLUE),
+        (3.08, "03", "ENGLISH PIVOT", 'A masterpiece worthy of being called\n"the greatest anime of all time"', "EN", BLUE),
+        (1.97, "04", "KOREAN RETURN", "“역대 최고의 애니메이션”이라 불릴 만한 걸작", "KO", TEAL),
+    ]
+    for i, (y, number, label, example, lang, accent) in enumerate(rows):
+        ax.add_patch(Rectangle((0.24, y-0.43), 13.50, 0.89,
+                               facecolor="#f4f7fb" if i % 2 == 0 else "#ffffff", edgecolor="none"))
+        ax.add_patch(Rectangle((0.24, y-0.43), 0.055, 0.89, facecolor=accent, edgecolor="none"))
+        ax.text(0.46, y+0.14, number, color=accent, fontsize=10.2, weight="bold", va="center")
+        ax.text(1.02, y+0.14, label, color=accent, fontsize=11.3, weight="bold", va="center")
+        ax.text(3.65, y+0.14, example, color=black, fontsize=12.1, va="center", linespacing=1.42,
+                fontproperties=CJK if lang in ("KO", "JA") else None)
+        ax.plot([0.24, 13.74], [y-0.43, y-0.43], color=rule, lw=1)
+        if i < 3:
+            ax.add_patch(FancyArrowPatch((0.75, y-0.47), (0.75, y-0.62), arrowstyle="-|>",
+                                         mutation_scale=12, lw=1.6, color=accent))
 
-    examples = ["역대 최고의 애니메이션이라는\n말이 아깝지 않은 명작",
-                "「歴代最高のアニメ」という\n評価にふさわしい名作",
-                'A masterpiece worthy of being\ncalled "the greatest anime\nof all time"',
-                "“역대 최고의 애니메이션”\n이라 불릴 만한 걸작"]
-    for i, (x, *_rest) in enumerate(nodes):
-        ax.text(x, 3.58, examples[i], ha="center", va="top", color=NAVY, fontsize=10.9,
-                linespacing=1.38, fontproperties=CJK if i != 2 else None)
-
-    ax.plot([0.25, 13.75], [2.58, 2.58], color="#dce3ee", lw=1.6)
-    ax.text(0.2, 2.28, "PROVENANCE AND LABEL AUDIT", color=BLUE, fontsize=11, weight="bold")
-    stages = [(1.6, "273", "candidate pairs", "59 + 214 across two classes", GOLD),
-              (6.9, "213", "approved pairs", "58 diagnostic-source + 2 label conflicts removed", BLUE),
-              (12.15, "183", "train additions", "30 validation-source pairs held out", TEAL)]
-    for x, count, title, subtitle, color in stages:
-        ax.text(x, 1.63, count, ha="center", color=color, fontsize=31, weight="bold")
-        ax.text(x, 1.19, title, ha="center", color=NAVY, fontsize=12, weight="bold")
-        ax.text(x, 0.87, subtitle, ha="center", color=MUTED, fontsize=9.5)
-    curved_arrow(ax, (3.46, 1.49), (4.94, 1.49), GOLD, -0.25)
-    curved_arrow(ax, (8.83, 1.49), (10.3, 1.49), TEAL, -0.25)
-    ax.text(0.2, 0.29, "DeepL translation requests, not a recorded natural-language prompt. Only the reviewed return sentence was added to P1.",
-            fontsize=10.1, color=MUTED)
+    ax.text(0.28, 1.21, "REVIEWED PATCH", color=BLUE, fontsize=10.5, weight="bold")
+    ax.plot([2.22, 13.74], [1.30, 1.30], color=rule, lw=1.2)
+    ax.text(0.38, 0.79, "273", color=GOLD, fontsize=23, weight="bold", va="center")
+    ax.text(1.47, 0.79, "candidates", color=black, fontsize=10.6, va="center")
+    ax.text(4.11, 0.79, "→", color=MUTED, fontsize=19, va="center")
+    ax.text(5.01, 0.79, "213", color=BLUE, fontsize=23, weight="bold", va="center")
+    ax.text(6.11, 0.79, "approved", color=black, fontsize=10.6, va="center")
+    ax.text(8.35, 0.79, "→", color=MUTED, fontsize=19, va="center")
+    ax.text(9.25, 0.79, "183", color=TEAL, fontsize=23, weight="bold", va="center")
+    ax.text(10.37, 0.79, "train additions", color=black, fontsize=10.6, va="center")
+    ax.text(0.28, 0.26, "DeepL translation requests were recorded as a text sequence, not a natural-language prompt. Only reviewed Korean returns entered P1.",
+            color=MUTED, fontsize=9.3)
     save(fig, "backtranslation-method.png")
 
 
