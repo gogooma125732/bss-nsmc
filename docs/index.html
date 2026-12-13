@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f6f8fc">
-  <meta name="description" content="SERAC: Semantic Error and Reliability Audits for Korean Sentiment Classification. Empirical results on negation, sarcasm, data augmentation, and evaluation reliability.">
-  <title>SERAC · Korean Sentiment Classification</title>
+  <meta name="description" content="Beyond Surface Sentiment: Analyzing Semantic Failures in Korean Sentiment Classification. From Negation and Sarcasm Analysis to Targeted Data Augmentation and Robustness Evaluation.">
+  <title>Beyond Surface Sentiment · Korean Sentiment Classification</title>
   <style>
     :root{--ink:#14233f;--muted:#54637b;--blue:#254f9c;--blue2:#eaf0fb;--line:#dce3ee;--bg:#f6f8fc;--card:#fff;--gold:#bd7533}
     *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}a{color:var(--blue);text-underline-offset:3px}a:hover{color:#143a7d}img{max-width:100%;height:auto}button,a{outline-offset:3px}
@@ -14,24 +14,42 @@
     .tldr{max-width:1000px;margin:0 auto 64px;padding:29px 34px;border-radius:18px;background:#eaf1ff;border:1px solid #cbdaef;box-shadow:0 12px 35px #1c37660b}.tldr strong{color:var(--blue)}.tldr p{margin:6px 0 0;font-size:20px;line-height:1.5}.section{padding:64px 0;border-top:1px solid var(--line)}.section h2{font-family:Georgia,"Times New Roman",serif;font-size:clamp(30px,3.5vw,42px);line-height:1.16;letter-spacing:-.03em;margin:0 0 18px}.lead{font-size:18px;color:#344866;max-width:840px;margin:0 0 30px}.kicker{font-size:12px;letter-spacing:.16em;font-weight:800;color:var(--blue);text-transform:uppercase;margin:0 0 10px}.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 8px 28px #1c376608}.card h3{font-size:18px;line-height:1.35;margin:0 0 10px}.card p{color:var(--muted);margin:0}.stat{font-family:Georgia,serif;font-size:34px;line-height:1.1;font-weight:700;color:var(--blue);margin-bottom:8px}.stat small{font:600 14px/1.4 Inter,ui-sans-serif,sans-serif;color:var(--muted)}
     .figure{margin:30px 0;background:#fff;padding:18px;border:1px solid var(--line);border-radius:16px}.figure img{display:block;margin:auto;max-height:560px;object-fit:contain}.figure img.method-figure{max-height:none;width:100%}.figure.method-figure,.figure.result-figure{border:0;border-radius:0;background:transparent;padding:0;box-shadow:none}.figure.method-figure img,.figure.result-figure img{width:100%;max-height:none}.figure.method-figure figcaption,.figure.result-figure figcaption{padding:9px 2px 0}.figure figcaption{padding:12px 9px 2px;color:var(--muted);font-size:15px;line-height:1.5}.figure figcaption strong{color:var(--ink)}.table-wrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:14px;margin:25px 0}table{border-collapse:collapse;width:100%;min-width:650px}th,td{padding:13px 16px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{background:#edf2fa;color:#233c68;font-size:14px}tr:last-child td{border:0}td:not(:first-child),th:not(:first-child){font-variant-numeric:tabular-nums}.finding{margin:12px 0 36px;color:#283c5d;font-size:17px;line-height:1.6}.finding strong{color:var(--blue)}.callout{border-left:4px solid var(--gold);background:#fff8f0;padding:15px 20px;margin:28px 0;color:#56432d}.two{display:grid;grid-template-columns:1fr 1fr;gap:22px}.step{display:flex;gap:17px;padding:22px 0;border-bottom:1px solid var(--line)}.step b{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--blue);color:white;font-size:13px}.step h3{margin:0 0 5px;font-size:18px}.step p{margin:0;color:var(--muted)}.fine{font-size:14px;color:var(--muted)}.math{overflow:auto;padding:20px 23px;border:1px solid var(--line);border-radius:12px;background:#fff;font:16px/1.7 Georgia,serif}
     @media(max-width:760px){.hero{padding:65px 0 40px}.authors{font-size:17px}.affiliations{font-size:14px}.tldr{margin:0 18px 44px;padding:22px}.tldr p{font-size:17px}.section{padding:47px 0}.grid,.two{grid-template-columns:1fr}.figure{padding:9px}.container{padding:0 18px}}
+
+    /* Publication typography and highlighted sections. */
+    :root{--ink:#111;--muted:#111;--bg:#fff}
+    body{background:#fff;color:#111}
+    body *{color:#111!important}
+    .intro-band{background:#dce9f8;padding-bottom:48px}
+    .hero{background:transparent;padding:76px 0 43px}
+    .hero h1{max-width:1060px;font-size:clamp(34px,4.9vw,59px);line-height:1.12;letter-spacing:-.035em;margin-bottom:22px}
+    .subtitle{max-width:1000px;font-family:Georgia,"Times New Roman",serif;font-size:clamp(19px,2.3vw,25px);line-height:1.45;margin-bottom:28px}
+    .authors{margin-bottom:10px}
+    .pill,.pill.primary{background:#fff;border:1px solid #111}
+    .step b{background:#fff;border:1px solid #111}
+    .tldr{background:transparent;border:0;border-top:1px solid #aebfda;border-radius:0;box-shadow:none;margin:0 auto;padding:22px 0 0}
+    .finding{background:#edf3fa;border:1px solid #c6d4e5;border-left:5px solid #254f9c;border-radius:0;padding:16px 20px;margin:16px 0 36px}
+    .rq ul{margin:11px 0 0;padding-left:24px}
+    .rq li{margin:7px 0}
+    @media(max-width:760px){.intro-band{padding-bottom:26px}.hero{padding:48px 0 31px}.hero h1{font-size:clamp(31px,8vw,42px)}.tldr{margin:0 18px;padding:20px 0 0}.finding{padding:14px 16px}}
   </style>
 </head>
 <body>
   <main id="top">
+    <div class="intro-band">
     <section class="hero"><div class="container">
-      <p class="eyebrow">Korean sentiment classification · empirical project</p>
-      <h1>SERAC</h1>
-      <p class="subtitle">Semantic Error and Reliability Audits for Korean Sentiment Classification</p>
+      <h1>Beyond Surface Sentiment:<br>Analyzing Semantic Failures in Korean Sentiment Classification</h1>
+      <p class="subtitle"><em>From Negation and Sarcasm Analysis to Targeted Data Augmentation and Robustness Evaluation</em></p>
       <p class="authors">Louise Nayeong Koh (PL)<sup>1</sup> · Subin Han<sup>2</sup> · Iwhang Kim<sup>1</sup> · Suhyeok Han<sup>3</sup></p>
       <div class="affiliations"><div><sup>1</sup>Department of Artificial Intelligence, Yonsei University</div><div><sup>2</sup>Department of Biotechnology, Yonsei University</div><div><sup>3</sup>Department of Mathematics, Yonsei University</div></div>
       <p class="affil">Introduction to AI course project</p>
-      <div class="actions"><a class="pill primary" href="#results">Explore results</a><a class="pill" href="#method">Methodology</a><a class="pill" href="https://github.com/gogooma125732/serac" target="_blank" rel="noopener" aria-label="GitHub code"><svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>code</a></div>
+      <div class="actions"><a class="pill primary" href="#results">Explore results</a><a class="pill" href="#method">Methodology</a><a class="pill" href="https://github.com/gogooma125732/bss-nsmc" target="_blank" rel="noopener" aria-label="GitHub code"><svg class="github-icon" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.58c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8z"/></svg>code</a></div>
     </div></section>
     <aside class="tldr" aria-label="Summary"><strong>TL;DR</strong><p>Overall accuracy near 91% obscured construction-specific negation errors and label-conditioned sarcasm patterns. A carefully audited back-translation patch did not consistently improve either overall accuracy or the targeted diagnostic.</p></aside>
+    </div>
 
     <section class="section" id="overview"><div class="container"><p class="kicker">Motivation</p><h2>One accuracy number does not explain every error.</h2><p class="lead">The project asks where Korean sentiment classifiers fail, whether those failures reflect the model or the evaluation label, and whether targeted training examples actually repair the measured weakness.</p>
       <div class="grid"><article class="card"><div class="stat">49,997 <small>test reviews</small></div><h3>Official NSMC evaluation</h3><p>Three pretrained backbones were assessed on the same held-out test corpus.</p></article><article class="card"><div class="stat">2,520 <small>diagnostic sentences</small></div><h3>Negation stress test</h3><p>504 source examples across five constructions, each with four controlled transformations.</p></article><article class="card"><div class="stat">3,000 <small>audited reviews</small></div><h3>Sarcasm audit</h3><p>A stratified sample from six original-label × detector-score strata, analyzed with design weights.</p></article></div>
-      <div class="callout"><strong>Research questions in the report.</strong> How do errors vary with negation construction and sarcasm by original label? Does a meaning-preserving back-translation patch improve diagnostic and official-test performance? Do R-Drop and ensembles improve the targeted phenomenon as well as overall accuracy?</div>
+      <div class="callout rq"><strong>Research questions</strong><ul><li><strong>RQ1.</strong> How do errors vary with negation construction and sarcasm by original label?</li><li><strong>RQ2.</strong> Does a meaning-preserving back-translation patch improve diagnostic and official-test performance?</li><li><strong>RQ3.</strong> Do R-Drop and ensembles improve the targeted phenomenon as well as overall accuracy?</li></ul></div>
     </div></section>
 
     <section class="section" id="method"><div class="container"><p class="kicker">Experimental design</p><h2>Separate the phenomenon, intervention, and evaluation.</h2><p class="lead">The report compares KLUE-RoBERTa, KcELECTRA, and KoELECTRA. It distinguishes baseline training, label-reviewed training, the negation diagnostic, sarcasm studies A/B/C, and a fixed-update patch comparison.</p>
