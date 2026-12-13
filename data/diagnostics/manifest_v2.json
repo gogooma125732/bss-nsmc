@@ -1,0 +1,20 @@
+{
+  "version": "pilot-v2",
+  "file": "pilot_pairs_v2.csv",
+  "sha256": "b907b9f5445d2556644d466a4267b34042a7981793a9d42777a8c604a842685c",
+  "rows": 80,
+  "validation_status": "all provisional",
+  "source": "author_constructed_v1",
+  "split_counts": {
+    "pilot_dev": 40,
+    "reserved_final": 40
+  },
+  "phenomenon_counts": {
+    "negation_presence": 20,
+    "negation_scope": 20,
+    "contrast_clause_order": 20,
+    "contrast_relation": 20
+  },
+  "lexical_and_template_separation": "dev uses noun group A and dev templates; reserved_final uses disjoint noun group B and final templates",
+  "evaluation_policy": "only pilot_dev may be explored until human label validation; reserved_final remains untouched"
+}

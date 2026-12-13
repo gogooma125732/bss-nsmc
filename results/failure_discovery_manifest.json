@@ -1,0 +1,26 @@
+{
+  "test_n": 49997,
+  "conditions": [
+    "C0_raw",
+    "C1_new_clean"
+  ],
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "marker_definitions": {
+    "short_an": "(?<!\\S)안\\s+",
+    "long_ji_anh": "지\\s*않",
+    "inability_mot": "(?<!\\S)못\\s+|지\\s*못",
+    "lexical_negation": "없|아니|아닌",
+    "contrast_jiman": "지만",
+    "contrast_neunde": "는데",
+    "contrast_connective": "그러나|하지만|반면|그렇지만|그런데"
+  },
+  "lexical_positive_regex": "좋|재밌|재미있|훌륭|감동|최고|추천|웃기|멋지",
+  "lexical_negative_regex": "별로|지루|최악|실망|나쁘|재미없|형편없|최저|노잼",
+  "taxonomy_status": "automatic_provisional",
+  "review_queue_n": 120,
+  "all_seed_wrong_negation_or_contrast_n": 839
+}
