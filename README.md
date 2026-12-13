@@ -1,5 +1,7 @@
 # SERAC: Semantic Error and Reliability Audits for Korean Sentiment Classification
 
+[Project page](https://gogooma125732.github.io/serac/) · The page summarizes the supplied final report and its broader three-backbone experiments. Its static source and generated method figures are in [`docs/`](docs/), with figure code in [`scripts/plot_project_figures.py`](scripts/plot_project_figures.py).
+
 This repository contains the **KcELECTRA/NSMC diagnostic component** of SERAC: reproducible code and aggregate results for negation, contrast, lexical-cue, and data-cleaning controls. The broader project also studies sarcasm and targeted augmentation; its full three-backbone pipeline is not contained in this repository. This component fine-tunes [Beomi's KcELECTRA-base](https://huggingface.co/beomi/KcELECTRA-base) from pretrained weights on the official [NSMC](https://github.com/e9t/nsmc). It does not load fine-tuned checkpoints or test predictions from the earlier data-cleaning project.
 
 ## Research question
