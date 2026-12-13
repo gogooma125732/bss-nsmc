@@ -1,6 +1,6 @@
-# KcELECTRA on NSMC: semantic failure discovery
+# SERAC: Semantic Error and Reliability Audits for Korean Sentiment Classification
 
-Reproducible code and aggregate results for an independent study of negation, contrast, and lexical shortcuts in Korean movie-review sentiment classification. The study fine-tunes [Beomi's KcELECTRA-base](https://huggingface.co/beomi/KcELECTRA-base) from pretrained weights on the official [NSMC](https://github.com/e9t/nsmc). It does not load fine-tuned checkpoints or test predictions from the earlier data-cleaning project.
+This repository contains the **KcELECTRA/NSMC diagnostic component** of SERAC: reproducible code and aggregate results for negation, contrast, lexical-cue, and data-cleaning controls. The broader project also studies sarcasm and targeted augmentation; its full three-backbone pipeline is not contained in this repository. This component fine-tunes [Beomi's KcELECTRA-base](https://huggingface.co/beomi/KcELECTRA-base) from pretrained weights on the official [NSMC](https://github.com/e9t/nsmc). It does not load fine-tuned checkpoints or test predictions from the earlier data-cleaning project.
 
 ## Research question
 

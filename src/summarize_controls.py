@@ -158,28 +158,28 @@ def main():
     n_overlap = records["C0_raw", 0]["test_exact_train_text_overlap_rows"]
     n_negation = records["C0_raw", 0]["slices"]["negation_marker"]["n"]
     n_contrast = records["C0_raw", 0]["slices"]["contrast_marker"]["n"]
-    lines = ["# 행동 평가", "", f"공식 NSMC test {n_test:,}건 사용. 검증 macro-F1로 체크포인트 선택. 시드 0·1·2 사용. 학습 텍스트와 정확히 같은 test 행 {n_overlap:,}건; 부정 표지 {n_negation:,}건; 대조 표지 {n_contrast:,}건.",
-             "", "| 조건 | Test 정확도 평균 ± 시드 SD | Macro-F1 평균 ± SD | 중복 텍스트 제외 정확도 | 부정 표지 정확도 | 대조 표지 정확도 |",
+    lines = ["# Cleaning-control evaluation", "", f"The official NSMC test contains {n_test:,} evaluated rows. Checkpoints were selected by validation macro-F1 across seeds 0, 1, and 2. Exact train-text overlap affects {n_overlap:,} test rows; {n_negation:,} rows contain a negation marker and {n_contrast:,} contain a contrast marker.",
+             "", "| Condition | Test accuracy, mean ± seed SD | Macro-F1, mean ± SD | Accuracy excluding exact train-text overlap | Negation-marker accuracy | Contrast-marker accuracy |",
              "|---|---:|---:|---:|---:|---:|"]
     for c in CONDITIONS:
         def fmt(k):
             x = summary[c][k]
             return f"{x['mean']*100:.2f} ± {x['sd']*100:.2f}%"
         lines.append(f"| {c} | {fmt('test_accuracy')} | {fmt('test_macro_f1')} | {fmt('nonoverlap_accuracy')} | {fmt('negation_accuracy')} | {fmt('contrast_accuracy')} |")
-    lines.extend(["", "## 쌍체 비교", ""])
+    lines.extend(["", "## Paired comparisons", ""])
     for c in ("C0_raw", "C2_size_matched"):
         x = paired[c]
         deltas = ", ".join(f"{v*100:+.2f}" for v in x["seed_deltas"])
-        lines.append(f"- C1 − {c}: 평균 {x['delta']*100:+.2f} pp; paired test-row bootstrap 95% CI [{x['ci_low']*100:+.2f}, {x['ci_high']*100:+.2f}] pp; 시드별 차이 {deltas} pp.")
-    lines.extend(["", "## C0·C1 오류 전이", "", "| 시드 | C1만 정답 | C0만 정답 | 둘 다 정답 | 둘 다 오답 |", "|---:|---:|---:|---:|---:|"])
+        lines.append(f"- C1 − {c}: mean {x['delta']*100:+.2f} pp; paired test-row bootstrap 95% CI [{x['ci_low']*100:+.2f}, {x['ci_high']*100:+.2f}] pp; seed-specific differences {deltas} pp.")
+    lines.extend(["", "## C0–C1 error transitions", "", "| Seed | Correct only with C1 | Correct only with C0 | Correct with both | Wrong with both |", "|---:|---:|---:|---:|---:|"])
     for row in transition_rows:
         lines.append(f"| {row['seed']} | {row['clean_only_correct']:,} | {row['raw_only_correct']:,} | {row['both_correct']:,} | {row['both_wrong']:,} |")
-    lines.append(f"세 시드 모두에서 C1만 맞힌 문장 {int(cases.clean_consensus_gain.sum()):,}건, C0만 맞힌 문장 {int(cases.raw_consensus_gain.sum()):,}건. 원문·정답·시드별 정오표는 `results/consensus_error_cases.csv`에 보존함. 이 집합은 의미 현상별 인간 검증을 거치지 않았음.")
-    lines.extend(["", "## 해석 범위", "", "- C1은 새로 정의한 정확히 같은 텍스트의 중복·상충 레이블 제거 정책임. 과거 정제 실험 재현이 아님.",
-                  "- Bootstrap 구간은 주어진 3개 시드에서 test 표본 변동만 반영함. 새 학습 시드로의 일반화 불확실성은 충분히 추정하지 못함.",
-                  "- 부정·대조 부분집합은 정규식 표지 기반이며 의미론적 정답 검증을 거치지 않음.",
-                  "- 별도 진단쌍은 인간 검증 전 provisional 상태여서 정량 지표에서 제외함.",
-                  "- 그래프는 이 스크립트가 Matplotlib/SciencePlots로 생성함: `figures/test_performance`, `figures/paired_accuracy_difference`, `figures/validation_trajectory`의 PNG/PDF/SVG."])
+    lines.append(f"Across all three seeds, {int(cases.clean_consensus_gain.sum()):,} rows were correct only with C1 and {int(cases.raw_consensus_gain.sum()):,} only with C0. Row-level texts, labels, and seed-specific correctness are retained locally in `results/consensus_error_cases.csv` and are not included in the public repository. These cases have not received phenomenon-specific human validation.")
+    lines.extend(["", "## Interpretation and limitations", "", "- C1 applies a newly specified policy: remove exact-text groups with conflicting labels, then deduplicate remaining exact texts. It does not reproduce a historical cleaning pipeline.",
+                  "- Bootstrap intervals reflect test-row sampling conditional on the three trained seeds; they do not fully capture uncertainty across new training seeds.",
+                  "- Negation and contrast subsets are identified by regular-expression markers, without semantic gold-label validation.",
+                  "- Separate diagnostic pairs remain provisional and are excluded from gold-label quantitative metrics.",
+                  "- This script generates `figures/test_performance`, `figures/paired_accuracy_difference`, and `figures/validation_trajectory` with Matplotlib/SciencePlots in PNG, PDF, and SVG formats."])
     args.out.write_text("\n".join(lines) + "\n")
     print(args.out, flush=True)
 

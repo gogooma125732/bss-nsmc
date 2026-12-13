@@ -1,31 +1,32 @@
-# 행동 평가
+# Cleaning-control evaluation
 
-공식 NSMC test 49,997건 사용. 검증 macro-F1로 체크포인트 선택. 시드 0·1·2 사용. 학습 텍스트와 정확히 같은 test 행 1,395건; 부정 표지 11,009건; 대조 표지 7,052건.
+The official NSMC test contains 49,997 evaluated rows. Checkpoints were selected by validation macro-F1 across seeds 0, 1, and 2. Exact train-text overlap affects 1,395 test rows; 11,009 rows contain a negation marker and 7,052 contain a contrast marker.
 
-| 조건 | Test 정확도 평균 ± 시드 SD | Macro-F1 평균 ± SD | 중복 텍스트 제외 정확도 | 부정 표지 정확도 | 대조 표지 정확도 |
+| Condition | Test accuracy, mean ± seed SD | Macro-F1, mean ± SD | Accuracy excluding exact train-text overlap | Negation-marker accuracy | Contrast-marker accuracy |
 |---|---:|---:|---:|---:|---:|
 | C0_raw | 91.08 ± 0.04% | 91.08 ± 0.04% | 91.18 ± 0.03% | 93.36 ± 0.11% | 93.01 ± 0.17% |
 | C1_new_clean | 90.65 ± 0.43% | 90.65 ± 0.44% | 90.89 ± 0.45% | 93.23 ± 0.26% | 92.77 ± 0.21% |
 | C2_size_matched | 91.11 ± 0.03% | 91.11 ± 0.03% | 91.19 ± 0.02% | 93.30 ± 0.03% | 92.92 ± 0.12% |
 
-## 쌍체 비교
+## Paired comparisons
 
-- C1 − C0_raw: 평균 -0.43 pp; paired test-row bootstrap 95% CI [-0.52, -0.32] pp; 시드별 차이 -0.20, -0.94, -0.14 pp.
-- C1 − C2_size_matched: 평균 -0.45 pp; paired test-row bootstrap 95% CI [-0.55, -0.35] pp; 시드별 차이 -0.31, -0.92, -0.14 pp.
+- C1 − C0_raw: mean −0.43 pp; paired test-row bootstrap 95% CI [−0.52, −0.32] pp; seed-specific differences −0.20, −0.94, and −0.14 pp.
+- C1 − C2_size_matched: mean −0.45 pp; paired test-row bootstrap 95% CI [−0.55, −0.35] pp; seed-specific differences −0.31, −0.92, and −0.14 pp.
 
-## C0·C1 오류 전이
+## C0–C1 error transitions
 
-| 시드 | C1만 정답 | C0만 정답 | 둘 다 정답 | 둘 다 오답 |
+| Seed | Correct only with C1 | Correct only with C0 | Correct with both | Wrong with both |
 |---:|---:|---:|---:|---:|
 | 0 | 704 | 804 | 44,711 | 3,778 |
 | 1 | 968 | 1,438 | 44,110 | 3,481 |
 | 2 | 706 | 776 | 44,773 | 3,742 |
-세 시드 모두에서 C1만 맞힌 문장 30건, C0만 맞힌 문장 26건. 원문·정답·시드별 정오표는 `results/consensus_error_cases.csv`에 보존함. 이 집합은 의미 현상별 인간 검증을 거치지 않았음.
 
-## 해석 범위
+Across all three seeds, 30 rows were correct only with C1 and 26 only with C0. Row-level texts, labels, and seed-specific correctness are retained locally in `results/consensus_error_cases.csv` and are not included in the public repository. These cases have not received phenomenon-specific human validation.
 
-- C1은 새로 정의한 정확히 같은 텍스트의 중복·상충 레이블 제거 정책임. 과거 정제 실험 재현이 아님.
-- Bootstrap 구간은 주어진 3개 시드에서 test 표본 변동만 반영함. 새 학습 시드로의 일반화 불확실성은 충분히 추정하지 못함.
-- 부정·대조 부분집합은 정규식 표지 기반이며 의미론적 정답 검증을 거치지 않음.
-- 별도 진단쌍은 인간 검증 전 provisional 상태여서 정량 지표에서 제외함.
-- 그래프는 이 스크립트가 Matplotlib/SciencePlots로 생성함: `figures/test_performance`, `figures/paired_accuracy_difference`, `figures/validation_trajectory`의 PNG/PDF/SVG.
+## Interpretation and limitations
+
+- C1 applies a newly specified policy: remove exact-text groups with conflicting labels, then deduplicate remaining exact texts. It does not reproduce a historical cleaning pipeline.
+- Bootstrap intervals reflect test-row sampling conditional on the three trained seeds; they do not fully capture uncertainty across new training seeds.
+- Negation and contrast subsets are identified by regular-expression markers, without semantic gold-label validation.
+- Separate diagnostic pairs remain provisional and are excluded from gold-label quantitative metrics.
+- The script `src/summarize_controls.py` generates `figures/test_performance`, `figures/paired_accuracy_difference`, and `figures/validation_trajectory` with Matplotlib/SciencePlots in PNG, PDF, and SVG formats.
