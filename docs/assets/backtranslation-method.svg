@@ -6,7 +6,7 @@
   <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
    <cc:Work>
     <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
-    <dc:date>2026-12-13T22:34:21.538682</dc:date>
+    <dc:date>2026-12-13T22:37:52.148834</dc:date>
     <dc:format>image/svg+xml</dc:format>
     <dc:creator>
      <cc:Agent>
@@ -35,7 +35,7 @@ L 1044.576 110.6784
 L 1044.576 29.1168 
 L 35.424 29.1168 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #f1f5fa"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #f1f5fa"/>
    </g>
    <g id="patch_3">
     <path d="M 35.424 312.5088 
@@ -43,32 +43,32 @@ L 1044.576 312.5088
 L 1044.576 230.9472 
 L 35.424 230.9472 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #f1f5fa"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #f1f5fa"/>
    </g>
    <g id="line2d_1">
     <path d="M 68.6016 372.6432 
 L 68.6016 69.8976 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #9badc3; stroke-width: 2.2; stroke-linecap: square"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #9badc3; stroke-width: 2.2; stroke-linecap: square"/>
    </g>
    <g id="line2d_2">
     <path d="M 282.8736 99.6192 
 L 282.8736 40.176 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
    <g id="line2d_3">
     <path d="M 282.8736 200.5344 
 L 282.8736 141.0912 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
    <g id="line2d_4">
     <path d="M 282.8736 301.4496 
 L 282.8736 242.0064 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
    <g id="line2d_5">
     <path d="M 282.8736 402.3648 
 L 282.8736 342.9216 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #cbd5e1; stroke-width: 1.4; stroke-linecap: square"/>
    </g>
    <g id="patch_4">
     <path d="M 68.6016 86.4864 
@@ -81,7 +81,7 @@ C 53.760701 61.278393 52.0128 65.498199 52.0128 69.8976
 C 52.0128 74.297001 53.760701 78.516807 56.871547 81.627653 
 C 59.982393 84.738499 64.202199 86.4864 68.6016 86.4864 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
    <g id="text_1">
     <!-- KOREAN INPUT -->
@@ -267,8 +267,8 @@ z
     </g>
    </g>
    <g id="text_2">
-    <!-- 역대 최고의 애니메이션이라는말이 아깝지 않은명작 -->
-    <g style="fill: #111111" transform="translate(307.0656 74.0626) scale(0.16 -0.16)">
+    <!-- 역대 최고의 애니메이션이라는말이  -->
+    <g style="fill: #111111" transform="translate(307.0656 74.0301) scale(0.16 -0.16)">
      <defs>
       <path id="ArialUnicodeMS-c5ed" d="M 5813 1984 
 L 5325 1984 
@@ -658,6 +658,31 @@ L 1331 1806
 L 4966 1806 
 z
 " transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ArialUnicodeMS-c5ed"/>
+     <use xlink:href="#ArialUnicodeMS-b300" x="100"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="200"/>
+     <use xlink:href="#ArialUnicodeMS-cd5c" x="227.783203"/>
+     <use xlink:href="#ArialUnicodeMS-ace0" x="327.783203"/>
+     <use xlink:href="#ArialUnicodeMS-c758" x="427.783203"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="527.783203"/>
+     <use xlink:href="#ArialUnicodeMS-c560" x="555.566406"/>
+     <use xlink:href="#ArialUnicodeMS-b2c8" x="655.566406"/>
+     <use xlink:href="#ArialUnicodeMS-ba54" x="755.566406"/>
+     <use xlink:href="#ArialUnicodeMS-c774" x="855.566406"/>
+     <use xlink:href="#ArialUnicodeMS-c158" x="955.566406"/>
+     <use xlink:href="#ArialUnicodeMS-c774" x="1055.566406"/>
+     <use xlink:href="#ArialUnicodeMS-b77c" x="1155.566406"/>
+     <use xlink:href="#ArialUnicodeMS-b294" x="1255.566406"/>
+     <use xlink:href="#ArialUnicodeMS-b9d0" x="1355.566406"/>
+     <use xlink:href="#ArialUnicodeMS-c774" x="1455.566406"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="1555.566406"/>
+    </g>
+   </g>
+   <g id="text_3">
+    <!-- 아깝지 않은 -->
+    <g style="fill: #c62828" transform="translate(560.4606 74.0551) scale(0.16 -0.16)">
+     <defs>
       <path id="ArialUnicodeMS-c544" d="M 5991 2222 
 L 4972 2222 
 L 4972 -441 
@@ -865,6 +890,19 @@ L 5259 213
 L 5259 -294 
 z
 " transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ArialUnicodeMS-c544"/>
+     <use xlink:href="#ArialUnicodeMS-ae5d" x="100"/>
+     <use xlink:href="#ArialUnicodeMS-c9c0" x="200"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="300"/>
+     <use xlink:href="#ArialUnicodeMS-c54a" x="327.783203"/>
+     <use xlink:href="#ArialUnicodeMS-c740" x="427.783203"/>
+    </g>
+   </g>
+   <g id="text_4">
+    <!-- 명작 -->
+    <g style="fill: #111111" transform="translate(644.9256 74.0301) scale(0.16 -0.16)">
+     <defs>
       <path id="ArialUnicodeMS-ba85" d="M 5813 1984 
 L 5325 1984 
 L 5325 2950 
@@ -947,32 +985,8 @@ L 4494 -378
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialUnicodeMS-c5ed"/>
-     <use xlink:href="#ArialUnicodeMS-b300" x="100"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="200"/>
-     <use xlink:href="#ArialUnicodeMS-cd5c" x="227.783203"/>
-     <use xlink:href="#ArialUnicodeMS-ace0" x="327.783203"/>
-     <use xlink:href="#ArialUnicodeMS-c758" x="427.783203"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="527.783203"/>
-     <use xlink:href="#ArialUnicodeMS-c560" x="555.566406"/>
-     <use xlink:href="#ArialUnicodeMS-b2c8" x="655.566406"/>
-     <use xlink:href="#ArialUnicodeMS-ba54" x="755.566406"/>
-     <use xlink:href="#ArialUnicodeMS-c774" x="855.566406"/>
-     <use xlink:href="#ArialUnicodeMS-c158" x="955.566406"/>
-     <use xlink:href="#ArialUnicodeMS-c774" x="1055.566406"/>
-     <use xlink:href="#ArialUnicodeMS-b77c" x="1155.566406"/>
-     <use xlink:href="#ArialUnicodeMS-b294" x="1255.566406"/>
-     <use xlink:href="#ArialUnicodeMS-b9d0" x="1355.566406"/>
-     <use xlink:href="#ArialUnicodeMS-c774" x="1455.566406"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="1555.566406"/>
-     <use xlink:href="#ArialUnicodeMS-c544" x="1583.349609"/>
-     <use xlink:href="#ArialUnicodeMS-ae5d" x="1683.349609"/>
-     <use xlink:href="#ArialUnicodeMS-c9c0" x="1783.349609"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="1883.349609"/>
-     <use xlink:href="#ArialUnicodeMS-c54a" x="1911.132812"/>
-     <use xlink:href="#ArialUnicodeMS-c740" x="2011.132812"/>
-     <use xlink:href="#ArialUnicodeMS-ba85" x="2111.132812"/>
-     <use xlink:href="#ArialUnicodeMS-c791" x="2211.132812"/>
+     <use xlink:href="#ArialUnicodeMS-ba85"/>
+     <use xlink:href="#ArialUnicodeMS-c791" x="100"/>
     </g>
    </g>
    <g id="patch_5">
@@ -986,9 +1000,9 @@ C 53.760701 162.193593 52.0128 166.413399 52.0128 170.8128
 C 52.0128 175.212201 53.760701 179.432007 56.871547 182.542853 
 C 59.982393 185.653699 64.202199 187.4016 68.6016 187.4016 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
-   <g id="text_3">
+   <g id="text_5">
     <!-- JAPANESE -->
     <g style="fill: #111111" transform="translate(107.3088 174.813894) scale(0.145 -0.145)">
      <defs>
@@ -1047,7 +1061,7 @@ z
      <use xlink:href="#DejaVuSans-Bold-45" x="480.181641"/>
     </g>
    </g>
-   <g id="text_4">
+   <g id="text_6">
     <!-- 「歴代最高のアニメ」という評価にふさわしい名作 -->
     <g style="fill: #111111" transform="translate(307.0656 174.98905) scale(0.16 -0.16)">
      <defs>
@@ -1816,9 +1830,9 @@ C 53.760701 263.108793 52.0128 267.328599 52.0128 271.728
 C 52.0128 276.127401 53.760701 280.347207 56.871547 283.458053 
 C 59.982393 286.568899 64.202199 288.3168 68.6016 288.3168 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
-   <g id="text_5">
+   <g id="text_7">
     <!-- ENGLISH -->
     <g style="fill: #111111" transform="translate(107.3088 275.729094) scale(0.145 -0.145)">
      <defs>
@@ -1881,7 +1895,7 @@ z
      <use xlink:href="#DejaVuSans-Bold-48" x="407.03125"/>
     </g>
    </g>
-   <g id="text_6">
+   <g id="text_8">
     <!-- A masterpiece worthy of being called -->
     <g style="fill: #111111" transform="translate(307.0656 266.090575) scale(0.16 -0.16)">
      <defs>
@@ -2425,9 +2439,9 @@ C 53.760701 364.023993 52.0128 368.243799 52.0128 372.6432
 C 52.0128 377.042601 53.760701 381.262407 56.871547 384.373253 
 C 59.982393 387.484099 64.202199 389.232 68.6016 389.232 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #ffffff; stroke: #111111; stroke-width: 1.7; stroke-linejoin: miter"/>
    </g>
-   <g id="text_7">
+   <g id="text_9">
     <!-- KOREAN OUTPUT -->
     <g style="fill: #111111" transform="translate(107.3088 376.644294) scale(0.145 -0.145)">
      <use xlink:href="#DejaVuSans-Bold-4b"/>
@@ -2445,8 +2459,8 @@ z
      <use xlink:href="#DejaVuSans-Bold-54" x="888.126953"/>
     </g>
    </g>
-   <g id="text_8">
-    <!-- “역대 최고의 애니메이션”이라 불릴 만한 걸작 -->
+   <g id="text_10">
+    <!-- “역대 최고의 애니메이션”이라  -->
     <g style="fill: #111111" transform="translate(307.0656 376.7757) scale(0.16 -0.16)">
      <defs>
       <path id="ArialUnicodeMS-201c" d="M 1900 4441 
@@ -2495,6 +2509,30 @@ L 884 4581
 L 884 4072 
 z
 " transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ArialUnicodeMS-201c"/>
+     <use xlink:href="#ArialUnicodeMS-c5ed" x="33.300781"/>
+     <use xlink:href="#ArialUnicodeMS-b300" x="133.300781"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="233.300781"/>
+     <use xlink:href="#ArialUnicodeMS-cd5c" x="261.083984"/>
+     <use xlink:href="#ArialUnicodeMS-ace0" x="361.083984"/>
+     <use xlink:href="#ArialUnicodeMS-c758" x="461.083984"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="561.083984"/>
+     <use xlink:href="#ArialUnicodeMS-c560" x="588.867188"/>
+     <use xlink:href="#ArialUnicodeMS-b2c8" x="688.867188"/>
+     <use xlink:href="#ArialUnicodeMS-ba54" x="788.867188"/>
+     <use xlink:href="#ArialUnicodeMS-c774" x="888.867188"/>
+     <use xlink:href="#ArialUnicodeMS-c158" x="988.867188"/>
+     <use xlink:href="#ArialUnicodeMS-201d" x="1088.867188"/>
+     <use xlink:href="#ArialUnicodeMS-c774" x="1122.167969"/>
+     <use xlink:href="#ArialUnicodeMS-b77c" x="1222.167969"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="1322.167969"/>
+    </g>
+   </g>
+   <g id="text_11">
+    <!-- 불릴 만한 -->
+    <g style="fill: #245ca8" transform="translate(523.1256 376.7757) scale(0.16 -0.16)">
+     <defs>
       <path id="ArialUnicodeMS-bd88" d="M 1131 3138 
 L 1131 5216 
 L 1619 5216 
@@ -2653,6 +2691,18 @@ L 4978 219
 L 4978 -288 
 z
 " transform="scale(0.015625)"/>
+     </defs>
+     <use xlink:href="#ArialUnicodeMS-bd88"/>
+     <use xlink:href="#ArialUnicodeMS-b9b4" x="100"/>
+     <use xlink:href="#ArialUnicodeMS-20" x="200"/>
+     <use xlink:href="#ArialUnicodeMS-b9cc" x="227.783203"/>
+     <use xlink:href="#ArialUnicodeMS-d55c" x="327.783203"/>
+    </g>
+   </g>
+   <g id="text_12">
+    <!--  걸작 -->
+    <g style="fill: #111111" transform="translate(591.5856 376.7757) scale(0.16 -0.16)">
+     <defs>
       <path id="ArialUnicodeMS-ac78" d="M 5797 1991 
 L 5313 1991 
 L 5313 3431 
@@ -2689,34 +2739,12 @@ L 5772 1806
 z
 " transform="scale(0.015625)"/>
      </defs>
-     <use xlink:href="#ArialUnicodeMS-201c"/>
-     <use xlink:href="#ArialUnicodeMS-c5ed" x="33.300781"/>
-     <use xlink:href="#ArialUnicodeMS-b300" x="133.300781"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="233.300781"/>
-     <use xlink:href="#ArialUnicodeMS-cd5c" x="261.083984"/>
-     <use xlink:href="#ArialUnicodeMS-ace0" x="361.083984"/>
-     <use xlink:href="#ArialUnicodeMS-c758" x="461.083984"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="561.083984"/>
-     <use xlink:href="#ArialUnicodeMS-c560" x="588.867188"/>
-     <use xlink:href="#ArialUnicodeMS-b2c8" x="688.867188"/>
-     <use xlink:href="#ArialUnicodeMS-ba54" x="788.867188"/>
-     <use xlink:href="#ArialUnicodeMS-c774" x="888.867188"/>
-     <use xlink:href="#ArialUnicodeMS-c158" x="988.867188"/>
-     <use xlink:href="#ArialUnicodeMS-201d" x="1088.867188"/>
-     <use xlink:href="#ArialUnicodeMS-c774" x="1122.167969"/>
-     <use xlink:href="#ArialUnicodeMS-b77c" x="1222.167969"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="1322.167969"/>
-     <use xlink:href="#ArialUnicodeMS-bd88" x="1349.951172"/>
-     <use xlink:href="#ArialUnicodeMS-b9b4" x="1449.951172"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="1549.951172"/>
-     <use xlink:href="#ArialUnicodeMS-b9cc" x="1577.734375"/>
-     <use xlink:href="#ArialUnicodeMS-d55c" x="1677.734375"/>
-     <use xlink:href="#ArialUnicodeMS-20" x="1777.734375"/>
-     <use xlink:href="#ArialUnicodeMS-ac78" x="1805.517578"/>
-     <use xlink:href="#ArialUnicodeMS-c791" x="1905.517578"/>
+     <use xlink:href="#ArialUnicodeMS-20"/>
+     <use xlink:href="#ArialUnicodeMS-ac78" x="27.783203"/>
+     <use xlink:href="#ArialUnicodeMS-c791" x="127.783203"/>
     </g>
    </g>
-   <g id="text_9">
+   <g id="text_13">
     <!-- 1 -->
     <g style="fill: #111111" transform="translate(64.496491 73.153662) scale(0.118 -0.118)">
      <defs>
@@ -2741,14 +2769,14 @@ z
    <g id="patch_8">
     <path d="M 68.6016 97.469873 
 Q 68.6016 120.007167 68.6016 140.755605 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
     <path d="M 71.8016 134.355605 
 L 68.6016 140.755605 
 L 65.4016 134.355605 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #111111; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #111111; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
-   <g id="text_10">
+   <g id="text_14">
     <!-- 2 -->
     <g style="fill: #111111" transform="translate(64.496491 174.068862) scale(0.118 -0.118)">
      <defs>
@@ -2781,14 +2809,14 @@ z
    <g id="patch_9">
     <path d="M 68.6016 198.385073 
 Q 68.6016 220.922367 68.6016 241.670805 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
     <path d="M 71.8016 235.270805 
 L 68.6016 241.670805 
 L 65.4016 235.270805 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #111111; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #111111; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
-   <g id="text_11">
+   <g id="text_15">
     <!-- 3 -->
     <g style="fill: #111111" transform="translate(64.496491 274.984062) scale(0.118 -0.118)">
      <defs>
@@ -2831,14 +2859,14 @@ z
    <g id="patch_10">
     <path d="M 68.6016 299.300273 
 Q 68.6016 321.837567 68.6016 342.586005 
-" clip-path="url(#pcf07a66627)" style="fill: none; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p250dd56fdb)" style="fill: none; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
     <path d="M 71.8016 336.186005 
 L 68.6016 342.586005 
 L 65.4016 336.186005 
 z
-" clip-path="url(#pcf07a66627)" style="fill: #111111; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
+" clip-path="url(#p250dd56fdb)" style="fill: #111111; stroke: #111111; stroke-width: 1.6; stroke-linecap: round"/>
    </g>
-   <g id="text_12">
+   <g id="text_16">
     <!-- 4 -->
     <g style="fill: #111111" transform="translate(64.496491 375.899262) scale(0.118 -0.118)">
      <defs>
@@ -2868,7 +2896,7 @@ z
   </g>
  </g>
  <defs>
-  <clipPath id="pcf07a66627">
+  <clipPath id="p250dd56fdb">
    <rect x="21.6" y="9.072" width="1036.8" height="435.456"/>
   </clipPath>
  </defs>

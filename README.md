@@ -6,7 +6,7 @@ This repository contains the **KcELECTRA/NSMC diagnostic component** of Beyond S
 
 ## Method figures from the final report
 
-![Four sequential stages of the report's back-translation example: Korean input, Japanese, English, and Korean output](docs/assets/backtranslation-method.png)
+![Four sequential stages of the report's back-translation example, with 아깝지 않은 in red and 불릴 만한 in blue](docs/assets/backtranslation-method.png?v=2)
 
 *Figure 1. Actual four-stage DeepL back-translation example from Appendix D, Case D3.*
 

@@ -60,6 +60,17 @@ def arrow(ax, start, end, color=INK, width=1.9, zorder=5):
     ))
 
 
+def colored_sentence(fig, ax, x, y, sentence, phrase, accent):
+    """Render one exact phrase in color while keeping CJK spacing intact."""
+    before, after = sentence.split(phrase, 1)
+    for segment, color in ((before, INK), (phrase, accent), (after, INK)):
+        artist = ax.text(x, y, segment, color=color, fontsize=16.0,
+                         va="center", fontproperties=CJK)
+        fig.canvas.draw()
+        right = artist.get_window_extent(fig.canvas.get_renderer()).x1
+        x = ax.transData.inverted().transform((right, 0))[0]
+
+
 def backtranslation():
     """Report Appendix D, Case D3: actual four-stage translation text."""
     fig, ax = canvas(15, 6.3)
@@ -82,9 +93,14 @@ def backtranslation():
         ax.text(1.24, y, language, color=INK, fontsize=14.5,
                 weight="bold", va="center")
         ax.plot([3.78, 3.78], [y - 0.43, y + 0.43], color=RULE, lw=1.4)
-        ax.text(4.13, y, sentence, color=INK, fontsize=16.0,
-                va="center", linespacing=1.38,
-                fontproperties=CJK if cjk else None)
+        if index == 1:
+            colored_sentence(fig, ax, 4.13, y, sentence, "아깝지 않은", "#c62828")
+        elif index == 4:
+            colored_sentence(fig, ax, 4.13, y, sentence, "불릴 만한", "#245ca8")
+        else:
+            ax.text(4.13, y, sentence, color=INK, fontsize=16.0,
+                    va="center", linespacing=1.38,
+                    fontproperties=CJK if cjk else None)
         if index < 4:
             next_y = rows[index][0]
             arrow(ax, (0.68, y - 0.37), (0.68, next_y + 0.38),
