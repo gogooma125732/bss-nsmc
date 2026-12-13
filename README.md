@@ -4,6 +4,16 @@
 
 This repository contains the **KcELECTRA/NSMC diagnostic component** of Beyond Surface Sentiment: reproducible code and aggregate results for negation, contrast, lexical-cue, and data-cleaning controls. The broader project also studies sarcasm and targeted augmentation; its full three-backbone pipeline is not contained in this repository. This component fine-tunes [Beomi's KcELECTRA-base](https://huggingface.co/beomi/KcELECTRA-base) from pretrained weights on the official [NSMC](https://github.com/e9t/nsmc). It does not load fine-tuned checkpoints or test predictions from the earlier data-cleaning project.
 
+## Method figures from the final report
+
+![Four sequential stages of the report's back-translation example: Korean input, Japanese, English, and Korean output](docs/assets/backtranslation-method.png)
+
+*Figure 1. Actual four-stage DeepL back-translation example from Appendix D, Case D3.*
+
+![Training conditions and inference architecture: three seeds per backbone, seed-mean probability vectors, validation-weighted combination, and final class probabilities](docs/assets/rdrop-ensemble-method.png)
+
+*Figure 2. Fixed-budget training conditions and cross-backbone ensemble inference architecture.*
+
 ## Research question
 
 Do KcELECTRA's NSMC errors reveal a reproducible failure to interpret negation or contrast, after accounting for lexical cues, ambiguous labels, and the effect of training-data cleaning? The answer from this preliminary study is **not established**: marker-based slices and provisional synthetic pairs cannot isolate a semantic mechanism without independently adjudicated labels.
