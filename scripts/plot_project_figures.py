@@ -53,96 +53,78 @@ def curved_arrow(ax, a, b, color=MUTED, curve=-0.16, width=2):
 
 
 def backtranslation():
-    """Editorial, top-to-bottom translation trace using the report's D3 text."""
-    fig, ax = setup(height=9.2)
+    """Compact top-to-bottom trace using the report's actual Case D3 text."""
+    fig, ax = setup(height=6.9)
     black = "#101820"
     rule = "#d4dce8"
-    ax.text(0.24, 6.72, "METHOD 01  /  TARGETED BACK-TRANSLATION", color=BLUE, fontsize=11.5, weight="bold")
-    ax.text(0.24, 6.35, "A four-step translation trace", color=NAVY, fontsize=20, weight="bold")
-    ax.text(0.24, 6.04, "Actual input and outputs from the final report, Appendix D, Case D3", color=MUTED, fontsize=10.6)
-
     rows = [
-        (5.30, "01", "KOREAN SOURCE", "역대 최고의 애니메이션이라는말이 아깝지 않은명작", "KO", BLUE),
-        (4.19, "02", "JAPANESE PIVOT", "「歴代最高のアニメ」という評価にふさわしい名作", "JA", BLUE),
-        (3.08, "03", "ENGLISH PIVOT", 'A masterpiece worthy of being called\n"the greatest anime of all time"', "EN", BLUE),
-        (1.97, "04", "KOREAN RETURN", "“역대 최고의 애니메이션”이라 불릴 만한 걸작", "KO", TEAL),
+        (6.16, "01", "KO · INPUT", "역대 최고의 애니메이션이라는말이 아깝지 않은명작", "KO", BLUE),
+        (4.98, "02", "JA · HOP 1", "「歴代最高のアニメ」という評価にふさわしい名作", "JA", BLUE),
+        (3.80, "03", "EN · HOP 2", 'A masterpiece worthy of being called\n"the greatest anime of all time"', "EN", BLUE),
+        (2.62, "04", "KO · OUTPUT", "“역대 최고의 애니메이션”이라 불릴 만한 걸작", "KO", TEAL),
     ]
     for i, (y, number, label, example, lang, accent) in enumerate(rows):
-        ax.add_patch(Rectangle((0.24, y-0.43), 13.50, 0.89,
+        ax.add_patch(Rectangle((0.24, y-0.45), 13.50, 0.92,
                                facecolor="#f4f7fb" if i % 2 == 0 else "#ffffff", edgecolor="none"))
-        ax.add_patch(Rectangle((0.24, y-0.43), 0.055, 0.89, facecolor=accent, edgecolor="none"))
-        ax.text(0.46, y+0.14, number, color=accent, fontsize=10.2, weight="bold", va="center")
-        ax.text(1.02, y+0.14, label, color=accent, fontsize=11.3, weight="bold", va="center")
-        ax.text(3.65, y+0.14, example, color=black, fontsize=12.1, va="center", linespacing=1.42,
+        ax.add_patch(Rectangle((0.24, y-0.45), 0.045, 0.92, facecolor=accent, edgecolor="none"))
+        ax.text(0.46, y+0.13, number, color=accent, fontsize=10.2, weight="bold", va="center")
+        ax.text(1.03, y+0.13, label, color=accent, fontsize=11.1, weight="bold", va="center")
+        ax.text(3.45, y+0.13, example, color=black, fontsize=12.0, va="center", linespacing=1.4,
                 fontproperties=CJK if lang in ("KO", "JA") else None)
-        ax.plot([0.24, 13.74], [y-0.43, y-0.43], color=rule, lw=1)
+        ax.plot([0.24, 13.74], [y-0.45, y-0.45], color=rule, lw=1)
         if i < 3:
-            ax.add_patch(FancyArrowPatch((0.75, y-0.47), (0.75, y-0.62), arrowstyle="-|>",
-                                         mutation_scale=12, lw=1.6, color=accent))
-
-    ax.text(0.28, 1.21, "REVIEWED PATCH", color=BLUE, fontsize=10.5, weight="bold")
-    ax.plot([2.22, 13.74], [1.30, 1.30], color=rule, lw=1.2)
-    ax.text(0.38, 0.79, "273", color=GOLD, fontsize=23, weight="bold", va="center")
-    ax.text(1.47, 0.79, "candidates", color=black, fontsize=10.6, va="center")
-    ax.text(4.11, 0.79, "→", color=MUTED, fontsize=19, va="center")
-    ax.text(5.01, 0.79, "213", color=BLUE, fontsize=23, weight="bold", va="center")
-    ax.text(6.11, 0.79, "approved", color=black, fontsize=10.6, va="center")
-    ax.text(8.35, 0.79, "→", color=MUTED, fontsize=19, va="center")
-    ax.text(9.25, 0.79, "183", color=TEAL, fontsize=23, weight="bold", va="center")
-    ax.text(10.37, 0.79, "train additions", color=black, fontsize=10.6, va="center")
-    ax.text(0.28, 0.26, "The report records DeepL translation outputs, with no natural-language prompt documented. Only reviewed Korean returns entered P1.",
-            color=MUTED, fontsize=9.3)
+            ax.add_patch(FancyArrowPatch((0.75, y-0.49), (0.75, y-0.70), arrowstyle="-|>",
+                                         mutation_scale=11, lw=1.6, color=accent))
+    ax.text(0.29, 1.70, "REVIEWED PATCH", color=BLUE, fontsize=10.4, weight="bold")
+    ax.plot([2.12, 13.74], [1.78, 1.78], color=rule, lw=1.1)
+    stages = ((0.45, "273", "candidates", GOLD), (5.01, "213", "approved", BLUE),
+              (9.49, "183", "train additions", TEAL))
+    for x, value, label, color in stages:
+        ax.text(x, 0.92, value, color=color, fontsize=23, weight="bold", va="center")
+        ax.text(x+1.12, 0.92, label, color=black, fontsize=10.6, va="center")
+    ax.text(4.18, 0.92, "→", color=MUTED, fontsize=19, va="center")
+    ax.text(8.66, 0.92, "→", color=MUTED, fontsize=19, va="center")
+    ax.text(0.30, 0.34, "−58 diagnostic-source  ·  −2 label conflicts  ·  −30 validation-source", color=MUTED, fontsize=9.5)
     save(fig, "backtranslation-method.png")
 
 
 def pipeline():
-    """Editorial architecture figure with a compact training table and inference trace."""
-    fig, ax = setup(height=7.6)
+    """Compact training matrix and inference trace."""
+    fig, ax = setup(height=6.4)
     black = "#101820"
     rule = "#d4dce8"
-    ax.text(0.24, 6.72, "METHOD 02  /  R-DROP + ENSEMBLE", color=BLUE, fontsize=11.5, weight="bold")
-    ax.text(0.24, 6.35, "Controlled training, then probability aggregation", color=NAVY, fontsize=19.5, weight="bold")
-    ax.text(0.24, 6.04, "3 backbones × P0/P1 × CE/R-Drop × 3 seeds = 36 fixed-budget conditions", color=MUTED, fontsize=10.6)
-
-    ax.add_patch(Rectangle((0.24, 3.60), 13.5, 2.16, facecolor="#f4f7fb", edgecolor="none"))
-    ax.text(0.46, 5.48, "TRAINING MATRIX", color=BLUE, fontsize=11.1, weight="bold")
-    ax.plot([0.46, 13.48], [5.31, 5.31], color=rule, lw=1.3)
+    ax.add_patch(Rectangle((0.24, 3.58), 13.5, 3.12, facecolor="#f4f7fb", edgecolor="none"))
+    ax.text(0.46, 6.39, "TRAINING  ·  36 CONDITIONS", color=BLUE, fontsize=11.1, weight="bold")
+    ax.plot([0.46, 13.48], [6.18, 6.18], color=rule, lw=1.3)
     for x in (4.60, 9.18):
-        ax.plot([x, x], [3.83, 5.20], color=rule, lw=1.2)
+        ax.plot([x, x], [3.86, 6.06], color=rule, lw=1.2)
     columns = [
         (0.52, "01  DATA", "P0  135,025 reviews", "P1  135,208 reviews", "+183 reviewed Korean returns"),
         (4.88, "02  OBJECTIVE", "CE  or  R-Drop", "R-Drop: two dropout views", "mean CE + 4 × symmetric KL"),
-        (9.47, "03  BACKBONES", "KLUE · KcELECTRA · KoELECTRA", "seeds 0, 1, 2 each", "8,438 optimizer updates per run"),
+        (9.47, "03  BACKBONES", "KLUE · KcELECTRA · KoELECTRA", "seeds 0, 1, 2 each", "8,438 updates per run"),
     ]
     for x, heading, line1, line2, line3 in columns:
-        ax.text(x, 4.94, heading, color=BLUE, fontsize=10.7, weight="bold")
-        ax.text(x, 4.54, line1, color=black, fontsize=11.3, weight="bold")
-        ax.text(x, 4.12, line2, color=black, fontsize=10.6)
-        ax.text(x, 3.76, line3, color=MUTED, fontsize=9.6)
-
-    ax.text(0.46, 3.18, "INFERENCE TRACE", color=BLUE, fontsize=11.1, weight="bold")
-    ax.plot([0.46, 13.48], [3.01, 3.01], color=rule, lw=1.3)
-    colors = (BLUE, TEAL, GOLD)
-    ys = (2.56, 2.10, 1.64)
-    names = ("KLUE", "KcELECTRA", "KoELECTRA")
-    for y, color, name in zip(ys, colors, names):
+        ax.text(x, 5.78, heading, color=BLUE, fontsize=10.8, weight="bold")
+        ax.text(x, 5.17, line1, color=black, fontsize=11.3, weight="bold")
+        ax.text(x, 4.57, line2, color=black, fontsize=10.7)
+        ax.text(x, 3.97, line3, color=MUTED, fontsize=9.7)
+    ax.text(0.46, 3.15, "INFERENCE  ·  PROBABILITY AGGREGATION", color=BLUE, fontsize=11.1, weight="bold")
+    ax.plot([0.46, 13.48], [2.94, 2.94], color=rule, lw=1.3)
+    for y, color, name in zip((2.48, 2.02, 1.56), (BLUE, TEAL, GOLD), ("KLUE", "KcELECTRA", "KoELECTRA")):
         ax.text(0.48, y, name, va="center", color=color, fontsize=10.2, weight="bold")
         for x in (2.13, 2.43, 2.73):
             ax.add_patch(Circle((x, y), 0.074, facecolor=color, edgecolor="white"))
         ax.plot([2.85, 4.30], [y, y], color=color, lw=1.4)
         ax.text(4.60, y, "mean", ha="center", va="center", color=color, fontsize=10.3, weight="bold")
-        curved_arrow(ax, (5.03, y), (8.60, 2.10), color, -0.06, 1.4)
-    ax.add_patch(Circle((8.94, 2.10), 0.34, facecolor=TEAL_PALE, edgecolor=TEAL, lw=2))
-    ax.text(8.94, 2.10, "Σ", ha="center", va="center", color=TEAL, fontsize=18, weight="bold")
-    curved_arrow(ax, (9.34, 2.10), (11.38, 2.10), TEAL, -0.08, 1.8)
-    ax.text(11.63, 2.10, "p(y | x)", color=black, va="center", fontsize=13.0, weight="bold")
-    ax.text(2.43, 1.15, "3 seed probabilities", ha="center", color=MUTED, fontsize=9.7)
-    ax.text(4.60, 1.15, "per-backbone mean", ha="center", color=MUTED, fontsize=9.7)
-    ax.text(8.94, 1.15, "equal or validation-fixed weights", ha="center", color=MUTED, fontsize=9.7)
-    ax.text(11.86, 1.15, "ensemble prediction", ha="center", color=MUTED, fontsize=9.7)
-    ax.plot([0.46, 13.48], [0.80, 0.80], color=rule, lw=1.0)
-    ax.text(0.46, 0.43, "P0 and P1 remain separate comparisons. Official test labels do not select checkpoints or weights.",
-            color=MUTED, fontsize=9.6)
+        curved_arrow(ax, (5.03, y), (8.60, 2.02), color, -0.06, 1.4)
+    ax.add_patch(Circle((8.94, 2.02), 0.34, facecolor=TEAL_PALE, edgecolor=TEAL, lw=2))
+    ax.text(8.94, 2.02, "Σ", ha="center", va="center", color=TEAL, fontsize=18, weight="bold")
+    curved_arrow(ax, (9.34, 2.02), (11.38, 2.02), TEAL, -0.08, 1.8)
+    ax.text(11.63, 2.02, "p(y | x)", color=black, va="center", fontsize=13.0, weight="bold")
+    ax.text(2.43, 0.98, "3 seed probabilities", ha="center", color=MUTED, fontsize=9.6)
+    ax.text(4.60, 0.98, "backbone mean", ha="center", color=MUTED, fontsize=9.6)
+    ax.text(8.94, 0.98, "validation-fixed or equal weights", ha="center", color=MUTED, fontsize=9.6)
+    ax.text(11.87, 0.98, "ensemble prediction", ha="center", color=MUTED, fontsize=9.6)
     save(fig, "rdrop-ensemble-method.png")
 
 
