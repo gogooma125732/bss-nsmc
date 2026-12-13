@@ -3,7 +3,7 @@
 from pathlib import Path
 
 import matplotlib.pyplot as plt
-from matplotlib.patches import Circle, FancyArrowPatch, Rectangle
+from matplotlib.patches import Circle, FancyArrowPatch, Polygon, Rectangle
 from matplotlib.font_manager import FontProperties
 
 
@@ -53,78 +53,100 @@ def curved_arrow(ax, a, b, color=MUTED, curve=-0.16, width=2):
 
 
 def backtranslation():
-    """Compact top-to-bottom trace using the report's actual Case D3 text."""
-    fig, ax = setup(height=6.9)
-    black = "#101820"
-    rule = "#d4dce8"
+    """Four large, monochrome translation rows from report Appendix D, Case D3."""
+    fig, ax = setup(height=5.5)
+    ink = "#111111"
+    rule = "#d5dbe3"
     rows = [
-        (6.16, "01", "KO · INPUT", "역대 최고의 애니메이션이라는말이 아깝지 않은명작", "KO", BLUE),
-        (4.98, "02", "JA · HOP 1", "「歴代最高のアニメ」という評価にふさわしい名作", "JA", BLUE),
-        (3.80, "03", "EN · HOP 2", 'A masterpiece worthy of being called\n"the greatest anime of all time"', "EN", BLUE),
-        (2.62, "04", "KO · OUTPUT", "“역대 최고의 애니메이션”이라 불릴 만한 걸작", "KO", TEAL),
+        (6.05, "01", "KOREAN INPUT", "역대 최고의 애니메이션이라는말이 아깝지 않은명작", True),
+        (4.36, "02", "JAPANESE", "「歴代最高のアニメ」という評価にふさわしい名作", True),
+        (2.67, "03", "ENGLISH", 'A masterpiece worthy of being called\n"the greatest anime of all time"', False),
+        (0.98, "04", "KOREAN OUTPUT", "“역대 최고의 애니메이션”이라 불릴 만한 걸작", True),
     ]
-    for i, (y, number, label, example, lang, accent) in enumerate(rows):
-        ax.add_patch(Rectangle((0.24, y-0.45), 13.50, 0.92,
-                               facecolor="#f4f7fb" if i % 2 == 0 else "#ffffff", edgecolor="none"))
-        ax.add_patch(Rectangle((0.24, y-0.45), 0.045, 0.92, facecolor=accent, edgecolor="none"))
-        ax.text(0.46, y+0.13, number, color=accent, fontsize=10.2, weight="bold", va="center")
-        ax.text(1.03, y+0.13, label, color=accent, fontsize=11.1, weight="bold", va="center")
-        ax.text(3.45, y+0.13, example, color=black, fontsize=12.0, va="center", linespacing=1.4,
-                fontproperties=CJK if lang in ("KO", "JA") else None)
-        ax.plot([0.24, 13.74], [y-0.45, y-0.45], color=rule, lw=1)
+    for i, (y, number, label, sentence, cjk) in enumerate(rows):
+        ax.add_patch(Rectangle((0.2, y-0.61), 13.60, 1.27,
+                               facecolor="#f6f7f9" if i % 2 == 0 else "white", edgecolor="none"))
+        ax.text(0.50, y, number, color=ink, fontsize=13, weight="bold", va="center")
+        ax.text(1.12, y, label, color=ink, fontsize=14.5, weight="bold", va="center")
+        ax.text(3.8, y, sentence, color=ink, fontsize=16.2, va="center", linespacing=1.4,
+                fontproperties=CJK if cjk else None)
+        ax.plot([0.2, 13.8], [y-0.61, y-0.61], color=rule, lw=1.1)
         if i < 3:
-            ax.add_patch(FancyArrowPatch((0.75, y-0.49), (0.75, y-0.70), arrowstyle="-|>",
-                                         mutation_scale=11, lw=1.6, color=accent))
-    ax.text(0.29, 1.70, "REVIEWED PATCH", color=BLUE, fontsize=10.4, weight="bold")
-    ax.plot([2.12, 13.74], [1.78, 1.78], color=rule, lw=1.1)
-    stages = ((0.45, "273", "candidates", GOLD), (5.01, "213", "approved", BLUE),
-              (9.49, "183", "train additions", TEAL))
-    for x, value, label, color in stages:
-        ax.text(x, 0.92, value, color=color, fontsize=23, weight="bold", va="center")
-        ax.text(x+1.12, 0.92, label, color=black, fontsize=10.6, va="center")
-    ax.text(4.18, 0.92, "→", color=MUTED, fontsize=19, va="center")
-    ax.text(8.66, 0.92, "→", color=MUTED, fontsize=19, va="center")
-    ax.text(0.30, 0.34, "−58 diagnostic-source  ·  −2 label conflicts  ·  −30 validation-source", color=MUTED, fontsize=9.5)
+            ax.add_patch(FancyArrowPatch((0.74, y-0.71), (0.74, y-0.99), arrowstyle="-|>",
+                                         mutation_scale=13, lw=1.4, color=ink))
     save(fig, "backtranslation-method.png")
 
 
+def depth_card(ax, x, y, width, height, color, title, seed_dots=False, z=3):
+    """A small isometric probability sheet with a visible side face."""
+    dx, dy = 0.16, 0.17
+    ax.add_patch(Polygon([(x, y), (x+width, y), (x+width+dx, y+dy), (x+dx, y+dy)],
+                         closed=True, facecolor=color, edgecolor="white", linewidth=1.1, zorder=z))
+    ax.add_patch(Polygon([(x+width, y), (x+width+dx, y+dy), (x+width+dx, y+height+dy), (x+width, y+height)],
+                         closed=True, facecolor="#aeb9c7", edgecolor="white", linewidth=0.8, zorder=z-0.1))
+    ax.add_patch(Rectangle((x, y), width, height, facecolor=color, edgecolor="white", lw=1.1, zorder=z+0.1))
+    ax.text(x+0.15, y+height/2, title, color="white", fontsize=11, weight="bold", va="center", zorder=z+1)
+    if seed_dots:
+        for k in range(3):
+            ax.add_patch(Circle((x+width-0.66+k*0.19, y+height/2), 0.055,
+                                facecolor="white", edgecolor="none", zorder=z+1))
+
+
 def pipeline():
-    """Compact training matrix and inference trace."""
-    fig, ax = setup(height=6.4)
-    black = "#101820"
-    rule = "#d4dce8"
-    ax.add_patch(Rectangle((0.24, 3.58), 13.5, 3.12, facecolor="#f4f7fb", edgecolor="none"))
-    ax.text(0.46, 6.39, "TRAINING  ·  36 CONDITIONS", color=BLUE, fontsize=11.1, weight="bold")
-    ax.plot([0.46, 13.48], [6.18, 6.18], color=rule, lw=1.3)
-    for x in (4.60, 9.18):
-        ax.plot([x, x], [3.86, 6.06], color=rule, lw=1.2)
-    columns = [
-        (0.52, "01  DATA", "P0  135,025 reviews", "P1  135,208 reviews", "+183 reviewed Korean returns"),
-        (4.88, "02  OBJECTIVE", "CE  or  R-Drop", "R-Drop: two dropout views", "mean CE + 4 × symmetric KL"),
-        (9.47, "03  BACKBONES", "KLUE · KcELECTRA · KoELECTRA", "seeds 0, 1, 2 each", "8,438 updates per run"),
+    """Plain condition table above a layered, depth-cued inference architecture."""
+    fig, ax = setup(height=7.0)
+    ink, rule = "#111111", "#cdd3db"
+    # A plain two-column specification table: no panels, badges, or decorative fill.
+    ax.text(0.34, 6.70, "TRAINING CONDITIONS", color=ink, fontsize=14.5, weight="bold")
+    ax.plot([0.34, 13.66], [6.47, 6.47], color=ink, lw=1.4)
+    conditions = [
+        (6.08, "Data", "P0 135,025  /  P1 135,208  (+183 reviewed translations)"),
+        (5.65, "Objective", "Cross-entropy  /  R-Drop (two passes; mean CE + 4 × symmetric KL)"),
+        (5.22, "Backbones", "KLUE-RoBERTa  /  KcELECTRA  /  KoELECTRA"),
+        (4.79, "Seeds & budget", "0, 1, 2  /  8,438 optimizer updates per run  /  36 runs total"),
     ]
-    for x, heading, line1, line2, line3 in columns:
-        ax.text(x, 5.78, heading, color=BLUE, fontsize=10.8, weight="bold")
-        ax.text(x, 5.17, line1, color=black, fontsize=11.3, weight="bold")
-        ax.text(x, 4.57, line2, color=black, fontsize=10.7)
-        ax.text(x, 3.97, line3, color=MUTED, fontsize=9.7)
-    ax.text(0.46, 3.15, "INFERENCE  ·  PROBABILITY AGGREGATION", color=BLUE, fontsize=11.1, weight="bold")
-    ax.plot([0.46, 13.48], [2.94, 2.94], color=rule, lw=1.3)
-    for y, color, name in zip((2.48, 2.02, 1.56), (BLUE, TEAL, GOLD), ("KLUE", "KcELECTRA", "KoELECTRA")):
-        ax.text(0.48, y, name, va="center", color=color, fontsize=10.2, weight="bold")
-        for x in (2.13, 2.43, 2.73):
-            ax.add_patch(Circle((x, y), 0.074, facecolor=color, edgecolor="white"))
-        ax.plot([2.85, 4.30], [y, y], color=color, lw=1.4)
-        ax.text(4.60, y, "mean", ha="center", va="center", color=color, fontsize=10.3, weight="bold")
-        curved_arrow(ax, (5.03, y), (8.60, 2.02), color, -0.06, 1.4)
-    ax.add_patch(Circle((8.94, 2.02), 0.34, facecolor=TEAL_PALE, edgecolor=TEAL, lw=2))
-    ax.text(8.94, 2.02, "Σ", ha="center", va="center", color=TEAL, fontsize=18, weight="bold")
-    curved_arrow(ax, (9.34, 2.02), (11.38, 2.02), TEAL, -0.08, 1.8)
-    ax.text(11.63, 2.02, "p(y | x)", color=black, va="center", fontsize=13.0, weight="bold")
-    ax.text(2.43, 0.98, "3 seed probabilities", ha="center", color=MUTED, fontsize=9.6)
-    ax.text(4.60, 0.98, "backbone mean", ha="center", color=MUTED, fontsize=9.6)
-    ax.text(8.94, 0.98, "validation-fixed or equal weights", ha="center", color=MUTED, fontsize=9.6)
-    ax.text(11.87, 0.98, "ensemble prediction", ha="center", color=MUTED, fontsize=9.6)
+    for y, key, value in conditions:
+        ax.text(0.42, y, key, va="center", color=ink, fontsize=13.0, weight="bold")
+        ax.text(3.1, y, value, va="center", color=ink, fontsize=12.8)
+        ax.plot([0.34, 13.66], [y-0.22, y-0.22], color=rule, lw=0.8)
+
+    ax.text(0.34, 4.30, "INFERENCE ARCHITECTURE", color=ink, fontsize=14.5, weight="bold")
+    ax.text(0.34, 4.03, "Seed probabilities → backbone means → weighted ensemble → final class probabilities",
+            color="#4f5e72", fontsize=10.6)
+    # The source stack represents three independently trained backbones, each with three seeds.
+    depth_card(ax, 0.55, 2.62, 3.05, 0.58, "#315b9f", "KLUE-RoBERTa", True, z=3)
+    depth_card(ax, 0.77, 1.86, 3.05, 0.58, "#137f86", "KcELECTRA", True, z=4)
+    depth_card(ax, 0.99, 1.10, 3.05, 0.58, "#b27639", "KoELECTRA", True, z=5)
+    ax.text(2.44, 0.65, "3 seeds / backbone", ha="center", color=ink, fontsize=10.8)
+
+    # Three shallow layers encode the three seed-mean probability vectors.
+    for j, (y, color, name) in enumerate(((2.59, "#315b9f", "mean p₁"),
+                                         (1.94, "#137f86", "mean p₂"),
+                                         (1.29, "#b27639", "mean p₃"))):
+        depth_card(ax, 5.05+j*0.10, y, 2.16, 0.49, color, name, False, z=3+j)
+    ax.text(6.27, 0.65, "seed mean", ha="center", color=ink, fontsize=10.8)
+    curved_arrow(ax, (4.05, 2.0), (4.91, 2.0), "#455369", -0.06, 2.0)
+
+    # Transparent tilted planes and weighted-sum disc give the aggregation real depth.
+    for j, y in enumerate((2.43, 2.01, 1.59)):
+        ax.add_patch(Polygon([(8.04+j*0.08, y), (9.57+j*0.08, y),
+                              (9.78+j*0.08, y+0.20), (8.25+j*0.08, y+0.20)],
+                             facecolor=(0.12, 0.52, 0.55, 0.15+j*0.08), edgecolor="#0c7f84", lw=1.2, zorder=4+j))
+    ax.add_patch(Circle((8.94, 2.08), 0.31, facecolor="#e0f2ef", edgecolor="#0c7f84", lw=2.0, zorder=8))
+    ax.text(8.94, 2.08, "Σ", ha="center", va="center", color="#086d72", fontsize=18, weight="bold", zorder=9)
+    ax.text(8.96, 0.65, "validated weights", ha="center", color=ink, fontsize=10.8)
+    curved_arrow(ax, (7.44, 2.0), (8.00, 2.0), "#455369", -0.06, 2.0)
+    curved_arrow(ax, (9.84, 2.0), (10.65, 2.0), "#455369", -0.06, 2.0)
+
+    # Final two-class probability vector, visibly tilted and raised above its shadow.
+    ax.add_patch(Polygon([(10.92, 1.17), (13.24, 1.17), (13.50, 1.43), (11.18, 1.43)],
+                         facecolor="#a9c9c7", edgecolor="none", zorder=2))
+    ax.add_patch(Rectangle((10.80, 1.34), 2.46, 1.55, facecolor="white", edgecolor="#087c83", lw=1.7, zorder=5))
+    ax.text(11.03, 2.53, "p(y | x)", color=ink, fontsize=12.5, weight="bold", zorder=6)
+    ax.plot([11.03, 13.04], [2.35, 2.35], color="#cdd3db", lw=0.9, zorder=6)
+    ax.text(11.03, 2.12, "p(negative | x)", color=ink, fontsize=10.6, zorder=6)
+    ax.text(11.03, 1.74, "p(positive | x)", color=ink, fontsize=10.6, zorder=6)
+    ax.text(12.06, 0.65, "ensemble output", ha="center", color=ink, fontsize=10.8)
     save(fig, "rdrop-ensemble-method.png")
 
 
