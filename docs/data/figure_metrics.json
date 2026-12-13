@@ -1,0 +1,109 @@
+{
+  "negation_patch": {
+    "source": "Final report controlled-study results_transformations.csv: KcELECTRA, CE, Original, three-seed means",
+    "measure": "P1 minus P0 accuracy in percentage points",
+    "rows": [
+      {
+        "category": "Single grammatical",
+        "effect_pp": 0.9615384615384803
+      },
+      {
+        "category": "Single lexical",
+        "effect_pp": -2.0000000000000018
+      },
+      {
+        "category": "Double grammatical",
+        "effect_pp": -0.9999999999999898
+      },
+      {
+        "category": "Double lexical",
+        "effect_pp": -0.33333333333334103
+      },
+      {
+        "category": "Double mixed",
+        "effect_pp": -0.666666666666671
+      }
+    ]
+  },
+  "sarcasm": {
+    "source": "Final report stratified test audit analysis_sample.csv; KLUE reviewed baseline, three-seed mean",
+    "interval": "95% stratified bootstrap, 2000 draws, seed 20261121; source complete_a_tables.py",
+    "measure": "Design-weighted error rate in percent",
+    "rows": [
+      {
+        "original_label": "Negative",
+        "sarcasm": "Yes",
+        "n": 317,
+        "rate": 5.8526,
+        "ci_low": 3.5918,
+        "ci_high": 8.3423
+      },
+      {
+        "original_label": "Negative",
+        "sarcasm": "No",
+        "n": 1121,
+        "rate": 9.7018,
+        "ci_low": 8.1356,
+        "ci_high": 11.3598
+      },
+      {
+        "original_label": "Positive",
+        "sarcasm": "Yes",
+        "n": 57,
+        "rate": 32.3735,
+        "ci_low": 16.4756,
+        "ci_high": 47.1506
+      },
+      {
+        "original_label": "Positive",
+        "sarcasm": "No",
+        "n": 1397,
+        "rate": 6.9622,
+        "ci_low": 5.6057,
+        "ci_high": 8.3702
+      }
+    ]
+  },
+  "official_test_patch": {
+    "source": "Final report controlled-study results_primary.csv: official NSMC test, three-seed means",
+    "measure": "P1 minus P0 in percentage points",
+    "rows": [
+      {
+        "backbone": "KLUE-RoBERTa",
+        "objective": "CE",
+        "accuracy_pp": -0.07000420025200516,
+        "macro_f1_pp": -0.07125338220069777
+      },
+      {
+        "backbone": "KLUE-RoBERTa",
+        "objective": "R-Drop",
+        "accuracy_pp": -0.036002160129600114,
+        "macro_f1_pp": -0.036850993118564546
+      },
+      {
+        "backbone": "KcELECTRA",
+        "objective": "CE",
+        "accuracy_pp": -0.09000540032402249,
+        "macro_f1_pp": -0.09068164776824261
+      },
+      {
+        "backbone": "KcELECTRA",
+        "objective": "R-Drop",
+        "accuracy_pp": -0.034002040122416144,
+        "macro_f1_pp": -0.034542279640548124
+      },
+      {
+        "backbone": "KoELECTRA",
+        "objective": "CE",
+        "accuracy_pp": -0.0546699468634837,
+        "macro_f1_pp": -0.05567880840461337
+      },
+      {
+        "backbone": "KoELECTRA",
+        "objective": "R-Drop",
+        "accuracy_pp": 0.0,
+        "macro_f1_pp": -0.0005685460483517701
+      }
+    ]
+  }
+}
